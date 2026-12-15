@@ -31,27 +31,33 @@ def layer_w(scale):
 # ---------------------------------------------------------------------------
 # Level definitions. blocks = solid stone/earth rising from the floor:
 # (x, top_y, width). Rises stay <= 40 px so every block can be jumped onto.
+# enemies = x positions of Hollow Pilgrims standing on the floor (kept off the blocks).
 # ---------------------------------------------------------------------------
 LEVELS = [
     dict(id="mass_grave", node="MassGrave", title="The Mass Grave",
          blocks=[(300, 300, 140), (620, 284, 110), (1060, 304, 220), (1380, 292, 90)],
          floats=[(760, 250, 70)],
+         enemies=[530, 900],
          modulate=(0.86, 0.9, 0.9)),
     dict(id="hall_of_embers", node="HallOfEmbers", title="Hall of Embers",
          blocks=[(380, 298, 120), (760, 288, 80), (1150, 302, 160), (1440, 286, 90)],
          floats=[(560, 254, 64)],
+         enemies=[650, 1000],
          modulate=(0.62, 0.6, 0.7)),
     dict(id="chapel_of_saints", node="ChapelOfSaints", title="Chapel of the Coloured Saints",
          blocks=[(160, 290, 56), (560, 306, 480), (620, 292, 360), (700, 278, 200), (1384, 290, 56)],
          floats=[],
+         enemies=[400, 1200],
          modulate=(0.55, 0.55, 0.62)),
     dict(id="ossuary_hollow", node="OssuaryHollow", title="The Ossuary Hollow",
          blocks=[(250, 300, 100), (520, 288, 140), (900, 298, 90), (1150, 284, 120), (1400, 302, 110)],
          floats=[(700, 252, 60)],
+         enemies=[420, 780, 1060],
          modulate=(0.66, 0.58, 0.56)),
     dict(id="withered_altar", node="WitheredAltar", title="The Withered Altar",
          blocks=[(300, 298, 70), (640, 306, 320), (690, 292, 220), (740, 278, 120), (1300, 300, 90)],
          floats=[],
+         enemies=[500, 1150],
          modulate=(0.92, 0.84, 0.78)),
 ]
 
@@ -458,6 +464,7 @@ def write_scene(lv, extras, tex_paths):
     r_player = add_ext("PackedScene", "res://scenes/actors/player/player.tscn")
     r_exit = add_ext("PackedScene", "res://scenes/objects/level_exit.tscn")
     r_flicker = add_ext("Script", "res://scripts/components/flicker_light.gd")
+    r_pilgrim = add_ext("PackedScene", "res://scenes/actors/enemies/hollow_pilgrim/hollow_pilgrim.tscn")
     r_tex = {k: add_ext("Texture2D", p) for k, p in tex_paths.items()}
 
     sub.append('[sub_resource type="Gradient" id="Gradient_light"]\noffsets = PackedFloat32Array(0, 0.35, 1)\n'
@@ -523,6 +530,11 @@ def write_scene(lv, extras, tex_paths):
                      f'gravity = Vector2({grav[0]}, {grav[1]})\n'
                      f'initial_velocity_min = {vmin}\ninitial_velocity_max = {vmax}\n'
                      f'scale_amount_max = 2.0\ncolor_ramp = SubResource("{gid}")')
+
+    nodes.append('[node name="Enemies" type="Node2D" parent="."]')
+    for i, x in enumerate(lv.get("enemies", [])):
+        nodes.append(f'[node name="HollowPilgrim{i}" parent="Enemies" instance=ExtResource("{r_pilgrim}")]\n'
+                     f'position = Vector2({x}, {GROUND})')
 
     nodes.append(f'[node name="Player" parent="." instance=ExtResource("{r_player}")]\n'
                  f'position = Vector2(40, {GROUND})')

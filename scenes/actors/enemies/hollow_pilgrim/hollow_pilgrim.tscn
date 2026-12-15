@@ -1,0 +1,122 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" path="res://assets/art/enemies/hollow_pilgrim/hollow_pilgrim_frames.tres" id="2_frames"]
+[ext_resource type="Shader" path="res://scripts/vfx/hit_flash.gdshader" id="3_flash"]
+[ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="4_flicker"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="5_health"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="PackedScene" path="res://scenes/objects/combat/hitbox.tscn" id="7_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/state_machine.gd" id="8_sm"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_idle_state.gd" id="9_idle"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_alert_state.gd" id="10_alert"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_chase_state.gd" id="11_chase"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_attack_state.gd" id="12_attack"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_hurt_state.gd" id="13_hurt"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_stagger_state.gd" id="14_stagger"]
+[ext_resource type="Script" path="res://scripts/enemies/states/enemy_dead_state.gd" id="15_dead"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="16_attack_data"]
+[ext_resource type="Resource" path="res://resources/enemies/hollow_pilgrim_smash.tres" id="17_smash"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(16, 44)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("3_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/tint = 0.0
+shader_parameter/tint_color = Color(0.75, 0.16, 0.18, 1)
+
+[sub_resource type="Gradient" id="Gradient_candle"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="CandleLightTex"]
+gradient = SubResource("Gradient_candle")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(20, 46)
+
+[node name="HollowPilgrim" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+max_poise = 26.0
+faith_reward = 4.0
+walk_speed = 24.0
+chase_speed = 44.0
+attack_range = 44.0
+attacks = Array[ExtResource("16_attack_data")]([ExtResource("17_smash")])
+attack_cooldown = Vector2(1.0, 1.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("ShaderMaterial_flash")
+offset = Vector2(0, -38)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CandleLight" type="PointLight2D" parent="Visual"]
+position = Vector2(-6, -50)
+color = Color(0.95, 0.72, 0.4, 1)
+energy = 0.8
+texture = SubResource("CandleLightTex")
+texture_scale = 1.4
+script = ExtResource("4_flicker")
+strength = 0.3
+speed = 1.4
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("5_health")
+max_health = 60.0
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Hitbox" parent="." instance=ExtResource("7_hitbox")]
+collision_mask = 8
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("9_idle")
+
+[node name="Alert" type="Node" parent="StateMachine"]
+script = ExtResource("10_alert")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("11_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("12_attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("13_hurt")
+
+[node name="Stagger" type="Node" parent="StateMachine"]
+script = ExtResource("14_stagger")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("15_dead")

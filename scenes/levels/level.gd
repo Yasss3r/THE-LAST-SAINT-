@@ -3,8 +3,12 @@ extends Node2D
 ## Shared script for every level (room) of the game. It:
 ##  - fits the camera to the level's size,
 ##  - puts the player at the right spawn point when arriving from another level,
-##  - shows the area's title card.
+##  - shows the area's title card,
+##  - adds the HUD and connects it to the player,
+##  - after a death, makes the Wanderer rise again.
 ## Each level scene needs: a "Player" instance and a "Spawns" node with Marker2D children.
+
+const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 
 @export var level_title: String = ""
 @export var level_size: Vector2i = Vector2i(1600, 360)
@@ -13,6 +17,13 @@ extends Node2D
 
 
 func _ready() -> void:
+	var hud: HUD = HUD_SCENE.instantiate()
+	add_child(hud)
+	hud.bind(_player)
+	if GameState.respawning:
+		GameState.respawning = false
+		_player.state_machine.transition_to(&"Rise")
+
 	var cam: Camera2D = _player.get_node("Camera2D")
 	cam.limit_left = 0
 	cam.limit_top = 0

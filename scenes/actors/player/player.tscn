@@ -1,8 +1,26 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scenes/actors/player/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="3_flicker"]
 [ext_resource type="SpriteFrames" path="res://assets/art/characters/player/wanderer_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="3_flicker"]
+[ext_resource type="Shader" path="res://scripts/vfx/hit_flash.gdshader" id="4_flash"]
+[ext_resource type="Script" path="res://scripts/vfx/shake_camera.gd" id="5_cam"]
+[ext_resource type="Resource" path="res://resources/weapons/penitent_blade.tres" id="6_blade"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="7_health"]
+[ext_resource type="Script" path="res://scripts/components/faith_component.gd" id="8_faith"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="9_hurtbox"]
+[ext_resource type="PackedScene" path="res://scenes/objects/combat/hitbox.tscn" id="10_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/state_machine.gd" id="11_sm"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_move_state.gd" id="12_move"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_dodge_state.gd" id="13_dodge"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_attack_state.gd" id="14_attack"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_charge_state.gd" id="15_charge"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_guard_state.gd" id="16_guard"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_parry_state.gd" id="17_parry"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_parry_fail_state.gd" id="18_pfail"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_hurt_state.gd" id="19_hurt"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_dead_state.gd" id="20_dead"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/player_rise_state.gd" id="21_rise"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(14, 40)
@@ -10,6 +28,14 @@ size = Vector2(14, 40)
 [sub_resource type="Gradient" id="Gradient_ash"]
 offsets = PackedFloat32Array(0, 0.25, 1)
 colors = PackedColorArray(0.588235, 0.164706, 0.180392, 0, 0.588235, 0.164706, 0.180392, 0.85, 0.290196, 0.341176, 0.388235, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+resource_local_to_scene = true
+shader = ExtResource("4_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 0.97, 0.9, 1)
+shader_parameter/tint = 0.0
+shader_parameter/tint_color = Color(0.94, 0.78, 0.38, 1)
 
 [sub_resource type="Gradient" id="Gradient_vow"]
 offsets = PackedFloat32Array(0, 0.3, 1)
@@ -23,10 +49,14 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(12, 38)
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("1_player")
+weapon = ExtResource("6_blade")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -20)
@@ -49,6 +79,7 @@ initial_velocity_max = 8.0
 color_ramp = SubResource("Gradient_ash")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("ShaderMaterial_flash")
 offset = Vector2(0, -32)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
@@ -69,3 +100,57 @@ speed = 0.8
 position = Vector2(0, -20)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+script = ExtResource("5_cam")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("7_health")
+
+[node name="Faith" type="Node" parent="."]
+script = ExtResource("8_faith")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Hitbox" parent="." instance=ExtResource("10_hitbox")]
+collision_mask = 16
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("11_sm")
+initial_state = NodePath("Move")
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("12_move")
+
+[node name="Dodge" type="Node" parent="StateMachine"]
+script = ExtResource("13_dodge")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("14_attack")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("15_charge")
+
+[node name="Guard" type="Node" parent="StateMachine"]
+script = ExtResource("16_guard")
+
+[node name="Parry" type="Node" parent="StateMachine"]
+script = ExtResource("17_parry")
+
+[node name="ParryFail" type="Node" parent="StateMachine"]
+script = ExtResource("18_pfail")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("19_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("20_dead")
+
+[node name="Rise" type="Node" parent="StateMachine"]
+script = ExtResource("21_rise")

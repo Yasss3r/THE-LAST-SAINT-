@@ -1,14 +1,15 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="3_level_exit"]
 [ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="4_flicker_light"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_sky.png" id="5_mass_grave_sky"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_far.png" id="6_mass_grave_far"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_mid.png" id="7_mass_grave_mid"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_terrain.png" id="8_mass_grave_terrain"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_fore.png" id="9_mass_grave_fore"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/hollow_pilgrim/hollow_pilgrim.tscn" id="5_hollow_pilgrim"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_sky.png" id="6_mass_grave_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_far.png" id="7_mass_grave_far"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_mid.png" id="8_mass_grave_mid"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_terrain.png" id="9_mass_grave_terrain"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_fore.png" id="10_mass_grave_fore"]
 
 [sub_resource type="Gradient" id="Gradient_light"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -59,25 +60,25 @@ color = Color(0.86, 0.9, 0.9, 1)
 scroll_scale = Vector2(0.0, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Sky"]
-texture = ExtResource("5_mass_grave_sky")
+texture = ExtResource("6_mass_grave_sky")
 centered = false
 
 [node name="Far" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.25, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Far"]
-texture = ExtResource("6_mass_grave_far")
+texture = ExtResource("7_mass_grave_far")
 centered = false
 
 [node name="Mid" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.55, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Mid"]
-texture = ExtResource("7_mass_grave_mid")
+texture = ExtResource("8_mass_grave_mid")
 centered = false
 
 [node name="Terrain" type="Sprite2D" parent="."]
-texture = ExtResource("8_mass_grave_terrain")
+texture = ExtResource("9_mass_grave_terrain")
 centered = false
 
 [node name="Geometry" type="Node2D" parent="."]
@@ -190,6 +191,14 @@ initial_velocity_max = 14
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_p0")
 
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="HollowPilgrim0" parent="Enemies" instance=ExtResource("5_hollow_pilgrim")]
+position = Vector2(530, 320)
+
+[node name="HollowPilgrim1" parent="Enemies" instance=ExtResource("5_hollow_pilgrim")]
+position = Vector2(900, 320)
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(40, 320)
 
@@ -197,7 +206,7 @@ position = Vector2(40, 320)
 scroll_scale = Vector2(1.2, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Foreground"]
-texture = ExtResource("9_mass_grave_fore")
+texture = ExtResource("10_mass_grave_fore")
 centered = false
 
 [node name="Spawns" type="Node2D" parent="."]

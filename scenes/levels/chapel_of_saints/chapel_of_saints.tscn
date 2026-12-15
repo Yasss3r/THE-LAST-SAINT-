@@ -1,14 +1,15 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="3_level_exit"]
 [ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="4_flicker_light"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_sky.png" id="5_chapel_of_saints_sky"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_far.png" id="6_chapel_of_saints_far"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_mid.png" id="7_chapel_of_saints_mid"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_terrain.png" id="8_chapel_of_saints_terrain"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_fore.png" id="9_chapel_of_saints_fore"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/hollow_pilgrim/hollow_pilgrim.tscn" id="5_hollow_pilgrim"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_sky.png" id="6_chapel_of_saints_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_far.png" id="7_chapel_of_saints_far"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_mid.png" id="8_chapel_of_saints_mid"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_terrain.png" id="9_chapel_of_saints_terrain"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/chapel_of_saints/chapel_of_saints_fore.png" id="10_chapel_of_saints_fore"]
 
 [sub_resource type="Gradient" id="Gradient_light"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -60,25 +61,25 @@ color = Color(0.55, 0.55, 0.62, 1)
 scroll_scale = Vector2(0.0, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Sky"]
-texture = ExtResource("5_chapel_of_saints_sky")
+texture = ExtResource("6_chapel_of_saints_sky")
 centered = false
 
 [node name="Far" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.25, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Far"]
-texture = ExtResource("6_chapel_of_saints_far")
+texture = ExtResource("7_chapel_of_saints_far")
 centered = false
 
 [node name="Mid" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.55, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Mid"]
-texture = ExtResource("7_chapel_of_saints_mid")
+texture = ExtResource("8_chapel_of_saints_mid")
 centered = false
 
 [node name="Terrain" type="Sprite2D" parent="."]
-texture = ExtResource("8_chapel_of_saints_terrain")
+texture = ExtResource("9_chapel_of_saints_terrain")
 centered = false
 
 [node name="Geometry" type="Node2D" parent="."]
@@ -239,6 +240,14 @@ initial_velocity_max = 6
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_p1")
 
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="HollowPilgrim0" parent="Enemies" instance=ExtResource("5_hollow_pilgrim")]
+position = Vector2(400, 320)
+
+[node name="HollowPilgrim1" parent="Enemies" instance=ExtResource("5_hollow_pilgrim")]
+position = Vector2(1200, 320)
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(40, 320)
 
@@ -246,7 +255,7 @@ position = Vector2(40, 320)
 scroll_scale = Vector2(1.2, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Foreground"]
-texture = ExtResource("9_chapel_of_saints_fore")
+texture = ExtResource("10_chapel_of_saints_fore")
 centered = false
 
 [node name="Spawns" type="Node2D" parent="."]

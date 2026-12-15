@@ -38,6 +38,15 @@ Decided 2026-12-15. References: a ronin with a straw hat (main character); an ar
 
 **Readability rule learned:** on our near-black backgrounds, dark clothing disappears. Every dark area needs a **rim light** (`rim` / `cloth_3`) on at least one edge.
 
+### The Wanderer's combat look
+- **The Penitent Blade** is a chipped katana: a darker pixel a third of the way from the tip, a gold glint at the point, crimson-wrapped hilt. Sheathed outside combat; drawn instantly for every attack (iaijutsu).
+- **Slash trails:** dirty ivory for light attacks, muted gold for heavy/charged ones. Enemy trails are crimson.
+- **Glow language:** gold = the Last Vow / Faith (charging, parrying, rising after death). Crimson on an enemy = "it is about to strike".
+- **Death:** he kneels on his planted sword, head bowed, and the Vow goes dark. The man who knelt to no saint finally kneels. A single cathedral bell tolls.
+
+## The Hollow Pilgrim (first enemy, 2026-12-15)
+Pilgrims who walked to the Cathedral for a miracle and never stopped walking. Hunched under a gray burial shroud with a blood-stained hem; three wax candles fused to the back (they light the creature, and go out when it dies); a hollow hood with a cracked ivory mask; an iron-shod staff with a small **bell** tied to the crook. **The bell rings when it raises the staff**: that is the telegraph, together with a building crimson glow. Frames are 96×80 so the raised staff fits.
+
 ### Future enemy concepts (from the references)
 - **Choir Cherub** (later, Cathedral areas): a corrupted cherub with a cracked porcelain baby face and too many wings. Flying ranged attacker using a shrieking hymn or a censer dripping holy fire. **No firearms in Velmora.**
 - **Knight of the Eternal Flame, mounted** (later): mini-boss for a wide arena. A four-legged gait is expensive to animate, so it needs a dedicated pass.

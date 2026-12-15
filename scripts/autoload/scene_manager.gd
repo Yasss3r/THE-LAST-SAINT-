@@ -11,6 +11,7 @@ var _fade: ColorRect
 var _title: Label
 var _busy: bool = false
 var _pending_spawn: StringName = &""
+var _last_spawn: StringName = &"left" ## Where the player entered the current level.
 var _title_tween: Tween
 
 
@@ -49,6 +50,8 @@ func change_level(level_path: String, spawn: StringName) -> void:
 	await fade_out.finished
 
 	_pending_spawn = spawn
+	_last_spawn = spawn
+	Fx.clear_hit_stop() # never carry a hit-stop into the next level
 	get_tree().change_scene_to_file(level_path)
 	# The new scene is added on the next frame; wait for it to run _ready().
 	await get_tree().process_frame
@@ -58,6 +61,13 @@ func change_level(level_path: String, spawn: StringName) -> void:
 	fade_in.tween_property(_fade, "color:a", 0.0, FADE_TIME)
 	await fade_in.finished
 	_busy = false
+
+
+## After the player dies: reload the current level, at the edge where he came in.
+## (Stage 7 replaces this with "respawn at the last checkpoint".)
+func respawn() -> void:
+	GameState.prepare_respawn()
+	change_level(get_tree().current_scene.scene_file_path, _last_spawn)
 
 
 ## Called by a level when it starts. Returns the spawn name once, then forgets it.
