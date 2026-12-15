@@ -2,8 +2,8 @@ class_name Player
 extends CharacterBody2D
 ## The wanderer: the player character.
 ##
-## Stage 2 scope: movement only (run, jump, dodge). Animation, combat and
-## health come in later stages. Every tuning value is an @export, so you can
+## Movement (Stage 2) + animation selection (Stage 3). Combat and health come
+## in Stage 4. Every tuning value is an @export, so you can
 ## adjust it in the Inspector, even while the game is running.
 
 # --- Tuning -----------------------------------------------------------------
@@ -43,6 +43,7 @@ var _dodge_timer: float = 0.0
 var _dodge_cooldown_timer: float = 0.0
 
 @onready var _visual: Node2D = $Visual
+@onready var _sprite: AnimatedSprite2D = $Visual/Sprite
 
 
 func _physics_process(delta: float) -> void:
@@ -56,6 +57,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_visual.scale.x = facing
+	_update_animation()
 
 
 # --- States -----------------------------------------------------------------
@@ -86,6 +88,31 @@ func _process_dodge(delta: float) -> void:
 		state = State.NORMAL
 		_dodge_cooldown_timer = dodge_cooldown
 		velocity.x = clampf(velocity.x, -max_speed, max_speed)
+
+
+# --- Animation --------------------------------------------------------------
+
+## Picks the animation from the CURRENT physics state. The movement code never
+## touches animations: it changes state/velocity, and this reads the result.
+func _update_animation() -> void:
+	var anim: StringName
+	match state:
+		State.DODGE:
+			anim = &"dodge"
+		State.NORMAL:
+			if is_on_floor():
+				anim = &"run" if absf(velocity.x) > 10.0 else &"idle"
+			else:
+				anim = &"jump" if velocity.y < 0.0 else &"fall"
+
+	if _sprite.animation != anim:
+		_sprite.play(anim)
+
+	# Legs move in time with the ground: a slow start = a slow stride (no "ice skating").
+	if anim == &"run":
+		_sprite.speed_scale = clampf(absf(velocity.x) / max_speed, 0.5, 1.0)
+	else:
+		_sprite.speed_scale = 1.0
 
 
 # --- Helpers ----------------------------------------------------------------
