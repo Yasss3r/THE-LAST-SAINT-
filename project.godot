@@ -12,8 +12,12 @@ config_version=5
 
 config/name="The Last Saint"
 config/description="A 2D dark fantasy Metroidvania."
-run/main_scene="res://scenes/levels/test_room.tscn"
+run/main_scene="res://scenes/levels/mass_grave/mass_grave.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+SceneManager="*res://scripts/autoload/scene_manager.gd"
 
 [display]
 

@@ -42,5 +42,18 @@ Decided 2026-12-15. References: a ronin with a straw hat (main character); an ar
 - **Choir Cherub** (later, Cathedral areas): a corrupted cherub with a cracked porcelain baby face and too many wings. Flying ranged attacker using a shrieking hymn or a censer dripping holy fire. **No firearms in Velmora.**
 - **Knight of the Eternal Flame, mounted** (later): mini-boss for a wide arena. A four-legged gait is expensive to animate, so it needs a dedicated pass.
 
+## Areas (decided 2026-12-15, from your environment reference sheet)
+The base palette stays the backbone: charcoal for the darkest values, desaturated stone, dirty ivory bone. Each area adds **one or two accent colours** of its own, so you always know where you are while the whole game still reads as one world.
+
+| # | Area | Mood | Accent |
+|---|---|---|---|
+| 1 | **The Mass Grave** | Misty graveyard, dead trees, autumn grass, candles at the graves | teal mist + orange grass |
+| 2 | **Hall of Embers** | Ruined colonnade, braziers, cold windows onto a dead forest | ember orange vs cold blue |
+| 3 | **Chapel of the Coloured Saints** | Four stained-glass saints, a golden sigil over the altar, hooded statues | amber / crimson / blue / green glass + gold |
+| 4 | **The Ossuary Hollow** | Crypt cave opening onto an amber dead forest, skull piles, candles | amber backlight |
+| 5 | **The Withered Altar** | Burning sky, ruined columns, a twisted tree holding a carved sigil stone | orange sky + gold |
+
+**Depth recipe for every area:** fixed sky → far silhouettes washed in the area's fog colour → mid silhouettes, darker → detailed terrain → near-black foreground in front of the player. The further away something is, the closer its colour is to the fog.
+
 ## Placeholder rule
 Any visual that is not final art is either inside `assets/_placeholder/` or in a node whose name starts with `Placeholder`.

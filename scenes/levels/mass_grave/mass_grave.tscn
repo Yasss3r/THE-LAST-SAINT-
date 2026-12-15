@@ -1,0 +1,216 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="3_level_exit"]
+[ext_resource type="Script" path="res://scripts/components/flicker_light.gd" id="4_flicker_light"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_sky.png" id="5_mass_grave_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_far.png" id="6_mass_grave_far"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_mid.png" id="7_mass_grave_mid"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_terrain.png" id="8_mass_grave_terrain"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/mass_grave/mass_grave_fore.png" id="9_mass_grave_fore"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="LightTex"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="Shape_1600x40"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_16x720"]
+size = Vector2(16, 720)
+
+[sub_resource type="RectangleShape2D" id="Shape_140x20"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_110x36"]
+size = Vector2(110, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_220x16"]
+size = Vector2(220, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_90x28"]
+size = Vector2(90, 28)
+
+[sub_resource type="RectangleShape2D" id="Shape_70x10"]
+size = Vector2(70, 10)
+
+[sub_resource type="Gradient" id="Gradient_p0"]
+offsets = PackedFloat32Array(0.000, 0.250, 0.500, 0.750, 1.000)
+colors = PackedColorArray(0.788, 0.541, 0.227, 0.0, 0.788, 0.541, 0.227, 0.9, 0.690, 0.376, 0.165, 0.9, 0.541, 0.416, 0.165, 0.9, 0.541, 0.416, 0.165, 0.0)
+
+[node name="MassGrave" type="Node2D"]
+script = ExtResource("1_level")
+level_title = "The Mass Grave"
+level_size = Vector2i(1600, 360)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.9, 0.9, 1)
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.0, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("5_mass_grave_sky")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("6_mass_grave_far")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+texture = ExtResource("7_mass_grave_mid")
+centered = false
+
+[node name="Terrain" type="Sprite2D" parent="."]
+texture = ExtResource("8_mass_grave_terrain")
+centered = false
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(800.0, 340)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("Shape_1600x40")
+
+[node name="WallLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-8, 180.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallLeft"]
+shape = SubResource("Shape_16x720")
+
+[node name="WallRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1608, 180.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallRight"]
+shape = SubResource("Shape_16x720")
+
+[node name="Block0" type="StaticBody2D" parent="Geometry"]
+position = Vector2(370.0, 310.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block0"]
+shape = SubResource("Shape_140x20")
+
+[node name="Block1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(675.0, 302.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block1"]
+shape = SubResource("Shape_110x36")
+
+[node name="Block2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1170.0, 312.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
+shape = SubResource("Shape_220x16")
+
+[node name="Block3" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1425.0, 306.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
+shape = SubResource("Shape_90x28")
+
+[node name="Block4" type="StaticBody2D" parent="Geometry"]
+position = Vector2(795.0, 255.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4"]
+shape = SubResource("Shape_70x10")
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Light0" type="PointLight2D" parent="Lights"]
+position = Vector2(542, 312)
+color = Color(0.941, 0.627, 0.251, 1.0)
+energy = 0.8
+texture = SubResource("LightTex")
+texture_scale = 0.7
+script = ExtResource("4_flicker_light")
+mode = 0
+strength = 0.25
+speed = 1.0
+
+[node name="Light1" type="PointLight2D" parent="Lights"]
+position = Vector2(1332, 312)
+color = Color(0.941, 0.627, 0.251, 1.0)
+energy = 0.8
+texture = SubResource("LightTex")
+texture_scale = 0.7
+script = ExtResource("4_flicker_light")
+mode = 0
+strength = 0.25
+speed = 1.0
+
+[node name="Light2" type="PointLight2D" parent="Lights"]
+position = Vector2(800, 60)
+color = Color(0.659, 0.769, 0.737, 1.0)
+energy = 0.35
+texture = SubResource("LightTex")
+texture_scale = 8.0
+script = ExtResource("4_flicker_light")
+mode = 1
+strength = 0.15
+speed = 0.6
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="Leaves0" type="CPUParticles2D" parent="Effects"]
+position = Vector2(800.0, -10)
+amount = 16
+lifetime = 9.0
+preprocess = 9
+emission_shape = 3
+emission_rect_extents = Vector2(800.0, 4)
+direction = Vector2(-0.4, 1)
+spread = 30
+gravity = Vector2(0, 6)
+initial_velocity_min = 6
+initial_velocity_max = 14
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_p0")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(40, 320)
+
+[node name="Foreground" type="Parallax2D" parent="."]
+scroll_scale = Vector2(1.2, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Foreground"]
+texture = ExtResource("9_mass_grave_fore")
+centered = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="left" type="Marker2D" parent="Spawns"]
+position = Vector2(40, 320)
+
+[node name="right" type="Marker2D" parent="Spawns"]
+position = Vector2(1560, 320)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ExitRight" parent="Exits" instance=ExtResource("3_level_exit")]
+position = Vector2(1596, 180.0)
+target_level = "res://scenes/levels/hall_of_embers/hall_of_embers.tscn"
+target_spawn = &"left"
